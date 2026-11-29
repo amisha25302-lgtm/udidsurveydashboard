@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e3d7e">
+  <title>State Nodal Dashboard · Divyangjan Survey &amp; UDID Status</title>
+  <link rel="stylesheet" href="css/app.css?v=20261126">
+</head>
+<body>
+
+<!-- ====================================================================== Top bar -->
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+  <div class="brand">
+    <div class="mark" aria-hidden="true">SW</div>
+    <div>
+      <h1>Divyangjan Survey &amp; UDID Status</h1>
+      <p>Department of Social Welfare, Chhattisgarh · State Nodal Dashboard</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span class="sync" id="syncInfo" title="Latest record synced from the field">Loading…</span>
+    <span class="role-chip" title="Nodal level login: view and download only">State Nodal · View only</span>
+    <button class="icon-btn" id="themeBtn" aria-label="Switch light / dark theme" title="Light / dark theme">◐</button>
+  </div>
+</header>
+
+<div class="shell">
+
+  <!-- ==================================================================== Sidebar -->
+  <nav class="sidebar" id="sidebar" aria-label="Dashboard pages">
+    <div class="nav-group">Dashboard</div>
+    <a href="#/overview" data-nav="overview"><svg viewBox="0 0 24 24"><path d="M3 13h8V3H3zm0 8h8v-6H3zm10 0h8V11h-8zm0-18v6h8V3z"/></svg>Overview</a>
+    <a href="#/coverage" data-nav="coverage"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>District Coverage</a>
+
+    <div class="nav-group">Analysis</div>
+    <a href="#/disability" data-nav="disability"><svg viewBox="0 0 24 24"><path d="M12 4a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm7 9v-2c-1.5 0-3-.8-4-2l-1.3-1.5c-.4-.4-.9-.5-1.4-.5H9.8c-.8 0-1.5.5-1.8 1.2L6 13l1.8.8L9 11v4H7a5 5 0 1 0 6 6.5l-2-.5a3 3 0 1 1-4-3.4V17h5v5h2v-7h-3v-3.8c1.2 1 2.9 1.8 5 1.8z"/></svg>Disability Profile</a>
+    <a href="#/demographics" data-nav="demographics"><svg viewBox="0 0 24 24"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 2c-2.3 0-7 1.2-7 3.5V19h14v-2.5C15 14.2 10.3 13 8 13zm8 0c-.3 0-.6 0-1 .1 1.2.8 2 2 2 3.4V19h6v-2.5c0-2.3-4.7-3.5-7-3.5z"/></svg>Demographics</a>
+    <a href="#/benefits" data-nav="benefits"><svg viewBox="0 0 24 24"><path d="M20 7h-3.2A3 3 0 0 0 12 3.8 3 3 0 0 0 7.2 7H4a1 1 0 0 0-1 1v3h18V8a1 1 0 0 0-1-1zM9.5 7a1.5 1.5 0 1 1 1.5-1.5V7zm5 0H13V5.5A1.5 1.5 0 1 1 14.5 7zM4 13v7a1 1 0 0 0 1 1h6v-8zm9 8h6a1 1 0 0 0 1-1v-7h-7z"/></svg>Benefits &amp; Schemes</a>
+
+    <div class="nav-group">Operations</div>
+    <a href="#/verification" data-nav="verification"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Verification</a>
+    <a href="#/actions" data-nav="actions"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2zm12-3h-2v-2h2zm0-4h-2v-4h2z"/></svg>Action Points<span class="nav-badge" id="navActions"></span></a>
+    <a href="#/data" data-nav="data"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm-1 7V3.5L18.5 9zM8 18l2.5-3.5L8 11h2l1.5 2.2L13 11h2l-2.5 3.5L15 18h-2l-1.5-2.2L10 18z"/></svg>Excel Data &amp; Downloads</a>
+
+    <div class="nav-foot">
+      <div><b id="navTotal">—</b> entries in the system</div>
+      <div class="muted">Demo data · fictitious records</div>
+    </div>
+  </nav>
+  <div class="sidebar-bg" id="sidebarBg" hidden></div>
+
+  <div class="content">
+
+
+    <main id="main">
+      <div class="filter-note" id="filterNote" hidden></div>
+
+      <!-- ================================================================ OVERVIEW -->
+      <section class="page fit" data-page="overview">
+        <div class="page-head">
+          <div>
+            <h2>Overview</h2>
+            <p>How many Divyangjan have been surveyed in Chhattisgarh, and how many still need a UDID card.</p>
+          </div>
+        </div>
+        <div class="kpis four" id="kpis"></div>
+
+        <div class="ov-row">
+          <article class="card">
+            <div class="card-head"><h3 id="rankTitle">Lowest UDID coverage</h3><a class="more-link" href="#/coverage">Map →</a></div>
+            <div id="ovRank" class="bars"></div>
+          </article>
+          <article class="card">
+            <div class="card-head"><h3>Needs attention</h3><a class="more-link" href="#/actions">All →</a></div>
+            <div id="ovActions" class="action-list two-col"></div>
+          </article>
+        </div>
+        <article class="card ov-graph fill">
+          <div class="card-head">
+            <h3>Daily survey entries</h3>
+            <div class="legend"><span class="sw line neutral"></span>All entries <span class="sw line s1"></span>With UDID</div>
+          </div>
+          <div id="trend" class="trend"></div>
+        </article>
+      </section>
+
+      <!-- ================================================================ COVERAGE -->
+      <section class="page fit" data-page="coverage" hidden>
+        <div class="page-head">
+          <div>
+            <h2 id="geoTitle">District-wise UDID coverage</h2>
+            <p>Click a row to go one level down: District, then Block or Urban body, then Gram Panchayat, Zone or Ward.</p>
+          </div>
+          <div class="crumbs" id="crumbs"></div>
+        </div>
+        <div class="kpis four" id="covKpis"></div>
+        <div class="map-layout cov-row fill">
+          <article class="card map-card">
+            <div class="card-head">
+              <h3>Chhattisgarh district map</h3>
+              <div class="seg" id="covMapMetric" role="radiogroup" aria-label="Map shows"></div>
+            </div>
+            <div class="map-wrap" id="covMapWrap">
+              <div id="covMap" class="map" aria-label="Map of Chhattisgarh districts"></div>
+              <div class="map-zoom" role="group" aria-label="Map zoom">
+                <button class="zbtn" data-zoom="in" title="Zoom in" aria-label="Zoom in">+</button>
+                <button class="zbtn" data-zoom="out" title="Zoom out" aria-label="Zoom out">−</button>
+                <button class="zbtn" data-zoom="reset" title="Reset zoom" aria-label="Reset zoom">⟲</button>
+                <button class="zbtn" data-zoom="full" title="Full screen" aria-label="Full screen">⛶</button>
+              </div>
+              <div class="map-zoom-level" id="covZoomLevel" hidden></div>
+              <div class="map-zoom-level hint" id="covLabelHint" hidden>Zoom in (+) to see district names</div>
+            </div>
+            <div class="map-foot">
+              <div id="covMapLegend" class="map-legend"></div>
+              <span class="muted">Click a district to open it · <button class="linkish" id="covMapState" data-crumb="state" hidden>Show whole state</button> Boundaries © OpenStreetMap</span>
+            </div>
+          </article>
+          <article class="card flush cov-table">
+            <div class="table-wrap"><table class="data geo" id="geoTable"></table></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================================================================ DISABILITY -->
+      <section class="page fit" data-page="disability" hidden>
+        <div class="page-head">
+          <div>
+            <h2>Disability profile</h2>
+            <p>The 21 disabilities of the RPwD Act 2016 and how severe they are. Click a bar to open those records.</p>
+          </div>
+          <div class="legend"><span class="sw s1"></span>With UDID <span class="sw s2"></span>Without UDID</div>
+        </div>
+        <div class="kpis four" id="disKpis"></div>
+        <div class="grid fill">
+          <article class="card span-2">
+            <div class="card-head"><h3>Type of disability</h3></div>
+            <div id="byType" class="bars"></div>
+          </article>
+          <div class="stack">
+            <article class="card">
+              <div class="card-head"><h3>Disability percentage</h3></div>
+              <div id="byPct" class="bars"></div>
+            </article>
+            <article class="card">
+              <div class="card-head"><h3>Since when</h3></div>
+              <div id="byCause" class="bars"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ DEMOGRAPHICS -->
+      <section class="page fit" data-page="demographics" hidden>
+        <div class="page-head">
+          <div>
+            <h2>Demographics</h2>
+            <p>Who the surveyed Divyangjan are, and UDID coverage in each group. Click a bar to open those records.</p>
+          </div>
+          <div class="legend"><span class="sw s1"></span>With UDID <span class="sw s2"></span>Without UDID</div>
+        </div>
+        <div class="kpis four" id="demKpis"></div>
+        <div class="grid">
+          <article class="card"><div class="card-head"><h3>Gender</h3></div><div id="byGender" class="bars"></div></article>
+          <article class="card"><div class="card-head"><h3>Age group</h3></div><div id="byAge" class="bars"></div></article>
+          <article class="card"><div class="card-head"><h3>Rural / Urban</h3></div><div id="byArea" class="bars"></div></article>
+        </div>
+        <div class="grid fill">
+          <article class="card span-2"><div class="card-head"><h3>Education</h3></div><div id="byEducation" class="bars"></div></article>
+          <article class="card"><div class="card-head"><h3>BPL status</h3></div><div id="byBpl" class="bars"></div></article>
+        </div>
+      </section>
+
+      <!-- ================================================================ BENEFITS -->
+      <section class="page fit" data-page="benefits" hidden>
+        <div class="page-head">
+          <div>
+            <h2>Benefits &amp; schemes</h2>
+            <p>Department benefits taken, and who is eligible but not yet covered.</p>
+          </div>
+        </div>
+        <div class="kpis four" id="benKpis"></div>
+        <div class="grid g-2 fill">
+          <article class="card">
+            <div class="card-head"><h3>Beneficiaries per scheme</h3></div>
+            <div id="bySchemes" class="bars"></div>
+          </article>
+          <article class="card">
+            <div class="card-head"><h3 id="benGeoTitle">Benefit coverage by district</h3></div>
+            <div id="benGeo" class="bars scroll"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================================================================ VERIFICATION -->
+      <section class="page fit" data-page="verification" hidden>
+        <div class="page-head">
+          <div>
+            <h2>Verification</h2>
+            <p>Entries move from the field officer to AD / DD approval. These counts include every status.</p>
+          </div>
+        </div>
+        <article class="card">
+          <div class="pipeline" id="pipeline"></div>
+        </article>
+        <div class="grid g-2 fill">
+          <article class="card flush">
+            <div class="sheet-head"><h3 id="verGeoTitle">Status by district</h3></div>
+            <div class="table-wrap tall"><table class="data" id="verGeo"></table></div>
+          </article>
+          <article class="card flush">
+            <div class="sheet-head"><h3>Field officers <small>most entries first</small></h3></div>
+            <div class="table-wrap tall"><table class="data" id="officers"></table></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================================================================ ACTIONS -->
+      <section class="page fit" data-page="actions" hidden>
+        <div class="page-head">
+          <div>
+            <h2>Action points</h2>
+            <p>Groups of records that need follow-up. Click a tile to open those records.</p>
+          </div>
+        </div>
+        <div id="actions" class="action-tiles big fill"></div>
+      </section>
+
+      <!-- ================================================================ EXCEL DATA & DOWNLOADS -->
+      <section class="page fit" data-page="data" hidden>
+        <div class="page-head">
+          <div>
+            <h2>Excel data &amp; downloads <small id="regCount"></small></h2>
+            <p>Filter the survey data, view it as a sheet, and download it in Excel. Downloads always use the filters set here.</p>
+          </div>
+        </div>
+
+        <section class="filterbar" aria-label="Filters">
+          <div class="filter-head">
+            <div class="scope" role="radiogroup" aria-label="Data scope">
+              <button role="radio" data-scope="verified" aria-checked="true" title="Only records approved by AD / DD (default view for the Nodal level)">Verified data</button>
+              <button role="radio" data-scope="all" aria-checked="false" title="Every entry, including pending, returned and rejected (monitoring)">All entries</button>
+            </div>
+            <div class="search">
+              <input id="q" type="search" placeholder="Search name, UDID no., Survey ID, mobile, village…" aria-label="Search beneficiaries">
+            </div>
+            <button class="btn ghost" id="filterToggle" aria-expanded="false" aria-controls="filters">
+              Filters <span class="count" id="filterCount" hidden>0</span>
+            </button>
+            <button class="btn ghost" id="resetBtn" title="Clear all filters">Reset</button>
+            
+          </div>
+          <div class="filters" id="filters">
+            <div class="filters-grid" id="filtersGrid"></div>
+            <div class="filters-foot">
+              <button class="btn primary mobile-only" id="applyMobile">Show results</button>
+            </div>
+          </div>
+          <div class="chips" id="chips" aria-live="polite"></div>
+        </section>
+
+        <div class="download-row">
+          <article class="dl">
+            <div><h3>Full survey data</h3><p>Every field of Part A, B and C, plus district, block, type and scheme sheets.</p></div>
+            <div class="dl-foot"><span id="repCountData"></span><button class="btn primary" data-export="data">⭳ Download Excel</button></div>
+          </article>
+          <article class="dl">
+            <div><h3>Without-UDID action list</h3><p>Only beneficiaries without a UDID card, for UDID camps and follow-up.</p></div>
+            <div class="dl-foot"><span id="repCountNoUdid"></span><button class="btn primary" data-export="noudid">⭳ Download Excel</button></div>
+          </article>
+          <article class="dl">
+            <div><h3>Summary report</h3><p>Aggregated figures only, with no personal details. Suitable for meetings.</p></div>
+            <div class="dl-foot"><span id="repCountSummary"></span><button class="btn primary" data-export="summary">⭳ Download Excel</button></div>
+          </article>
+        </div>
+
+        <article class="card flush sheet-card fill">
+          <div class="sheet-head">
+            <h3>Data sheet</h3>
+            <div class="reg-tools">
+              <details class="colpick">
+                <summary class="btn ghost">Columns ▾</summary>
+                <div class="colpick-menu" id="colMenu"></div>
+              </details>
+              <label class="pagesize">Rows
+                <select id="pageSize"><option>25</option><option>50</option><option>100</option><option>200</option></select>
+              </label>
+            </div>
+          </div>
+          <div class="table-wrap sheet"><table class="data grid-sheet" id="register"></table></div>
+          <div class="pager" id="pager"></div>
+        </article>
+      </section>
+
+      <footer class="foot">
+        Demo data for design review · all names, numbers and IDs are fictitious · Aadhaar is stored masked.
+      </footer>
+    </main>
+  </div>
+</div>
+
+<!-- ====================================================================== Record drawer -->
+<div class="drawer-backdrop" id="drawerBg" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="drawerTitle" role="dialog">
+  <div class="drawer-head">
+    <div>
+      <h2 id="drawerTitle">Beneficiary</h2>
+      <p id="drawerSub"></p>
+    </div>
+    <button class="icon-btn" id="drawerClose" aria-label="Close">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<div class="loading" id="loading" hidden><span></span></div>
+
+<script src="js/app.js?v=20261126"></script>
+</body>
+</html>
